@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetCare | Înregistrare</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* body are fundal închis ca textul alb să fie vizibil */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b2e3c 100%);
+            font-family: sans-serif;
+        }
+
+        .auth-container {
+            max-width: 450px;
+            margin: 80px auto;
+            /* fundal semi-transparent vizibil pe bg închis */
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 40px 35px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            color: white;
+        }
+
+        .auth-container h2 {
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: border 0.2s;
+            outline: none;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .form-group input:focus {
+            border-color: rgba(40, 167, 69, 0.7);
+            background: rgba(255, 255, 255, 0.13);
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 13px;
+            background: #28a745;
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-auth:hover { background: #218838; }
+        .btn-auth:active { transform: scale(0.98); }
+        .btn-auth:disabled { background: #555; cursor: not-allowed; }
+
+        #registerMessage {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        #registerMessage.success { color: #5cdb5c; }
+        #registerMessage.error   { color: #ff6b6b; }
+
+        /* Link de debug vizibil */
+        #debugLink {
+            margin-top: 12px;
+            text-align: center;
+            display: none;
+        }
+
+        #debugLink a {
+            color: #7ec8e3;
+            font-size: 13px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <h2>Creează un cont VetCare</h2>
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="reg_username">Nume Utilizator</label>
+                <input type="text" id="reg_username" placeholder="ex: IonPopescu" required>
+            </div>
+            <div class="form-group">
+                <label for="reg_email">Adresă Email</label>
+                <input type="email" id="reg_email" placeholder="ex: ion@email.com" required>
+            </div>
+            <div class="form-group">
+                <label for="reg_password">Parolă</label>
+                <input type="password" id="reg_password" placeholder="Minim 6 caractere" required>
+            </div>
+            <button type="submit" class="btn-auth" id="btnRegister">Înregistrare</button>
+        </form>
+        <div id="registerMessage"></div>
+        <div id="debugLink">
+            🔗 <a href="#" id="activationLink" target="_blank">Click aici pentru activare cont (demo)</a>
+        </div>
+    </div>
+
+    <script>
+        /* FIX 2: AJAX direct în pagina — nu mai depinde de main.js */
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('reg_username').value.trim();
+            const email    = document.getElementById('reg_email').value.trim();
+            const password = document.getElementById('reg_password').value;
+            const msgDiv   = document.getElementById('registerMessage');
+            const btn      = document.getElementById('btnRegister');
+
+            // Validare minimă frontend
+            if (password.length < 6) {
+                msgDiv.className = 'error';
+                msgDiv.textContent = 'Parola trebuie să aibă minim 6 caractere!';
+                return;
+            }
+
+            // Dezactivăm butonul cât se face request-ul
+            btn.disabled = true;
+            btn.textContent = 'Se procesează...';
+            msgDiv.className = '';
+            msgDiv.textContent = '';
+
+            fetch('auth.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, email, password })
+            })
+            .then(res => res.json())
+            .then(data => {
+                msgDiv.className = data.success ? 'success' : 'error';
+                msgDiv.textContent = data.message;
+
+                if (data.success) {
+                    // Arată link-ul de activare pentru demo
+                    if (data.debug_link) {
+                        const linkDiv = document.getElementById('debugLink');
+                        const linkTag = document.getElementById('activationLink');
+                        linkTag.href = data.debug_link;
+                        linkDiv.style.display = 'block';
+                    }
+                    document.getElementById('registerForm').reset();
+
+                    // Redirect automat pe login după 3 secunde
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 3000);
+                }
+            })
+            .catch(err => {
+                msgDiv.className = 'error';
+                msgDiv.textContent = 'Eroare de rețea. Verifică că serverul PHP rulează.';
+                console.error(err);
+            })
+            .finally(() => {
+                btn.disabled = false;
+                btn.textContent = 'Înregistrare';
+            });
+        });
+    </script>
+</body>
+</html>

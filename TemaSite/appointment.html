@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VetCare | Veterinary Clinic</title>
+    
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    
+    <style>
+      .crud-container {
+        margin-top: 50px;
+        width: 100%;
+        overflow-x: auto;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+      .crud-container h3 { margin-bottom: 15px; color: #fff; }
+      .crud-table { width: 100%; border-collapse: collapse; color: white; text-align: left; }
+      .crud-table th, .crud-table td { padding: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+      .crud-table th { background-color: rgba(0, 0, 0, 0.4); font-weight: 600; }
+      .btn-action { padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+      .btn-edit { background-color: #ffc107; color: #000; margin-right: 5px; }
+      .btn-delete { background-color: #dc3545; color: white; }
+      .btn-cancel { background-color: #6c757d; color: white; margin-top: 10px; display: none; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="container">
+        <div class="logo">
+          <a href="#"> <img src="./assets/logo_vet.png" alt="logo"></a>
+        </div>
+        <ul id="nav__items">
+          <li><a href="index.html">Acasă</a></li>
+          <li><a href="specialists.html">Specialiști</a></li>
+          <li><a href="appointment.html" class="btn">Fă o programare</a></li>
+          <li id="nav-auth-links">
+  <a href="login.html">Login</a>
+</li>
+<li id="nav-auth-links2">
+  <a href="crearecont.html" class="btn">Register</a>
+</li>
+<li id="nav-logout" style="display:none;">
+  <a href="logout.php">Logout</a>
+</li>
+        </ul>
+        <button id="open__nav-btn"><i class="bx bx-menu"></i></button>
+        <button id="close__nav-btn"><i class="bx bx-x"></i></button>
+      </div>
+    </nav>
+
+    <section id="appointment">
+      <div class="container">
+        <div class="info">
+          <h2>Fă o programare</h2>
+          <p>Programează o consultație la VetCare pentru a asigura cea mai bună îngrijire pentru animalele tale.</p>
+        </div>
+     
+        <form id="appointmentForm">
+          <input type="hidden" id="appointment_id" value="">
+
+          <div class="form__group">
+            <label for="nume">Nume</label>
+            <input type="text" placeholder="Numele tău complet" id="nume" required>
+          </div>
+    
+          <div class="form__group">
+            <label for="telefon">Număr de telefon</label>
+            <input type="tel" placeholder="Numărul tău" id="telefon" pattern="[0-9]+" required>
+          </div>
+                    
+          <div class="form__group">
+            <label for="date">Data Dorită</label>
+            <input type="date" id="date" required>
+          </div>
+        
+          <div class="form__group">
+            <label for="department">Alege Departamentul și Specialistul Preferat</label>
+            <select id="department" required>
+              <option value="Dr. Teodor Mureșan">Dr. Teodor Mureșan - Reabilitare și Terapie Fizică</option>
+              <option value="Dr. Eliza Mureșanu">Dr. Eliza Mureșanu - Nutriție și consultanță dietetică pentru animale</option>
+              <option value="Dr. Felix Rădoi">Dr. Felix Rădoi - Specialist în Urgențe și Îngrijire Critică Veterinară</option>
+              <option value="Vlad Sânzianu">Vlad Sânzianu - Expert în Evaluarea Sănătății Preventive</option>
+              <option value="Dr. Dacian Negru">Dr. Dacian Negru - Expert în îngrijirea dentară a animalelor de companie</option>
+              <option value="Dr. Sorina Vântu">Dr. Sorina Vântu - Consultant în Comportament Animal</option>
+              <option value="other">Altele</option>
+            </select>
+          </div>
+    
+          <div class="form__group">
+            <label for="message">Mesaj adițional</label>
+            <textarea id="message" rows="6"></textarea>
+          </div>
+    
+          <button type="submit" id="submitBtn">Trimite</button>
+          <button type="button" id="cancelEditBtn" class="btn-action btn-cancel">Anulează Editarea</button>
+        </form>
+      </div>
+
+      <div class="container">
+        <div class="crud-container">
+          <h3>Programări Salvate (Administrare CRUD)</h3>
+          <table class="crud-table">
+            <thead>
+              <tr>
+                <th>Nume</th>
+                <th>Telefon</th>
+                <th>Data</th>
+                <th>Medic</th>
+                <th>Mesaj</th>
+                <th>Acțiuni</th>
+              </tr>
+            </thead>
+            <tbody id="appointmentsList"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="copyright">
+        <small> &copy; Designed and developed by Suciu Razvan</small>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script src="./main.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetCare | Autentificare</title>
+    <style>
+        html, body {
+            background-color: #1a1a24;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .auth-container {
+            width: 100%;
+            max-width: 420px;
+            background: #242432;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            color: #ffffff;
+            box-sizing: border-box;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: #b0b0bc; font-size: 14px; }
+        .form-group input { width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #ccc; background-color: #ffffff; color: #000000; font-size: 16px; box-sizing: border-box; }
+        .btn-auth { width: 100%; padding: 12px; background-color: #007bff; border: none; color: #ffffff; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 10px; font-size: 16px; }
+        .btn-auth:hover { background-color: #0056b3; }
+        #loginMessage { margin-top: 20px; text-align: center; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <h2 style="text-align: center; margin-bottom: 25px;">Autentificare VetCare</h2>
+        
+        <form>
+            <div class="form-group">
+                <label>Adresă Email</label>
+                <input type="email" id="log_email" required>
+            </div>
+            <div class="form-group">
+                <label>Parolă</label>
+                <input type="password" id="log_password" required>
+            </div>
+            <button type="button" class="btn-auth" onclick="executaLogin()">Conectare</button>
+        </form>
+        
+        <div id="loginMessage"></div>
+        
+        <p style="text-align: center; margin-top: 20px; font-size: 14px; color: #b0b0bc;">
+            Nu ai un cont? <a href="crearecont.html" style="color: #28a745; text-decoration: none; font-weight: bold;">Înregistrează-te</a>
+        </p>
+    </div>
+
+    <script>
+        function executaLogin() {
+            const email = document.getElementById("log_email").value;
+            const password = document.getElementById("log_password").value;
+            const messageDiv = document.getElementById("loginMessage");
+
+            if (!email || !password) {
+                alert("Te rugăm să completezi ambele câmpuri!");
+                return;
+            }
+
+            messageDiv.style.color = "#ffc107";
+            messageDiv.innerText = "Se verifică datele...";
+
+            fetch("login.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email: email, password: password })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    messageDiv.style.color = "#28a745";
+                    messageDiv.innerText = data.message;
+
+                    // salveaza starea de login în localStorage
+                    localStorage.setItem("logged_in", "true");
+                    localStorage.setItem("username", data.username);
+                    localStorage.setItem("user_id", data.user_id);
+                    
+                    setTimeout(() => {
+                        window.location.href = "/TemaSite/index.html";
+                    }, 1500);
+                } else {
+                    messageDiv.style.color = "#dc3545";
+                    messageDiv.innerText = data.message;
+                }
+            })
+            .catch(err => {
+                messageDiv.style.color = "#dc3545";
+                messageDiv.innerText = "Eroare de conexiune la server.";
+                console.error(err);
+            });
+        }
+    </script>
+</body>
+</html>

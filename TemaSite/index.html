@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VetCare | Veterinary Clinic</title>
+    
+    <link rel="stylesheet" href="css/style.css" />
+    
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="container">
+        <div class="logo">
+          <a href="#"> <img src="./assets/logo_vet.png" alt="logo"></a>
+            </div>
+        <ul id="nav__items">
+          <li><a href="#">Acasă</a></li>
+          <li><a href="specialists.html">Specialiști</a></li>
+          <li><a href="appointment.html" class="btn">Fă o programare</a></li>
+          <li id="nav-auth-links">
+  <a href="login.html">Login</a>
+</li>
+<li id="nav-auth-links2">
+  <a href="crearecont.html" class="btn">Register</a>
+</li>
+<li id="nav-logout" style="display:none;">
+  <a href="logout.php">Logout</a>
+</li>
+        </ul>
+
+        <button id="open__nav-btn"><i class="bx bx-menu"></i></button>
+        <button id="close__nav-btn"><i class="bx bx-x"></i></button>
+      </div>
+    </nav>
+
+    <header>
+      <div class="container">
+        <div class="header__image">
+          <img src="./assets/header.png" alt="Header Image" />
+        </div>
+
+        <div class="header__content">
+          <h1>
+            Soluții Complete de Îngrijire a Sănătății pentru
+            <br />
+            <span id="petfriends">Animalul tau </span>🐈
+          </h1>
+          <p>
+            VetCare oferă îngrijire cu compasiune și soluții de ultimă generație pentru prietenul tău blănos. Programează o consultație chiar azi!
+          </p>
+          <a href="appointment.html" class="btn">🐾Fă o programare</a>
+        </div>
+      </div>
+    </header>
+
+    <section id="services">
+      <h2>Serviciile noastre</h2>
+      <p>
+        VetCare oferă o gamă variată de servicii pentru a asigura bunăstarea animalelor tale de companie. Descoperă cum te putem ajuta:
+      </p>
+
+      <div class="container">
+        <article>
+          <i class="bx bx-donate-heart"></i>
+          <div>
+            <h4>Medici Veterinari Atenti și Calificați</h4>
+            <small
+              >Echipa noastră de medici veterinari, dedicați și plini de compasiune, oferă cele mai înalte standarde de îngrijire pentru animalele tale de companie.</small
+            >
+          </div>
+        </article>
+
+        <article>
+          <i class="bx bx-support"></i>
+          <div>
+            <h4>Asistență Online</h4>
+            <small
+              >Sistemul nostru de asistență online îți permite să ne contactezi oricând, de oriunde, pentru sfaturi legate de îngrijirea animalelor de companie.</small
+            >
+          </div>
+        </article>
+
+        <article>
+          <i class="bx bx-calendar-heart"></i>
+          <div>
+            <h4>Programări Online</h4>
+            <small
+              >Programează cu ușurință consultații prin sistemul nostru de programări online, conceput pentru confortul tău.</small
+            >
+          </div>
+        </article>
+
+        <article>
+          <i class="bx bx-infinite"></i>
+          <div>
+            <h4>Servicii 24/7</h4>
+            <small
+              >Suntem disponibili non-stop pentru a răspunde oricăror urgențe sau nelămuriri legate de sănătatea animalului tău de companie.</small
+            >
+          </div>
+        </article>
+
+        <article>
+          <i class="bx bx-first-aid"></i>
+          <div>
+            <h4>Îngrijire Veterinară de Urgență</h4>
+            <small
+              >Specialiștii noștri sunt pregătiți să ofere îngrijire de urgență rapidă și eficientă pentru animalele tale de companie, ori de câte ori este necesar.</small
+            >
+          </div>
+        </article>
+
+        <article>
+          <i class="bx bx-home-heart"></i>
+          <div>
+            <h4>Cazare și Îngrijire Pe Durata Zilei pentru Animale</h4>
+            <small
+              >Asigură-te că animalele tale beneficiază de îngrijirea pe care o merita.
+
+</small
+            >
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="testimonials" class="swiper mySwiper">
+        <h2>Recenziile clientilor nostrii</h2>
+        <p>Descoperă ce spun proprietarii de animale despre experiența lor cu VetCare:</p>
+        <div class="swiper-wrapper">
+
+           <article class="swiper-slide">
+            <p>VetCare a fost un salvator pentru prietenii mei blănoși. Medicii veterinari sunt nu doar foarte calificați, dar și cu adevărat plini de compasiune.</p>
+            <div class="petowner">
+                <div class="avatar">
+                    <img src="assets/petowner2.jpg" alt="Pet Owner 1">
+                </div>
+                <div class="patient__info">
+                    <h5>Mihai Ionescu</h5>
+                </div>
+            </div>
+           </article>
+
+           <article class="swiper-slide">
+            <p>Apreciez confortul programărilor online și serviciul de urgență 24/7. VetCare oferă îngrijire completă pentru animale, iar specialiștii sunt de top!</p>
+            <div class="petowner">
+                <div class="avatar">
+                    <img src="assets/petowner1.jpg" alt="Pet Owner 2">
+                </div>
+                <div class="patient__info">
+                    <h5>Ana Dumitrescu</h5>
+                </div>
+            </div>
+           </article>
+
+           <article class="swiper-slide">
+            <p>Serviciile de cazare și îngrijire pe durata zilei pentru animale sunt excelente. Animalele mele se întorc întotdeauna fericite și sănătoase.</p>
+            <div class="petowner">
+                <div class="avatar">
+                    <img src="assets/petowner3.jpg" alt="Pet Owner 3">
+                </div>
+                <div class="patient__info">
+                    <h5>Alexandru Radu</h5>
+                </div>
+            </div>
+           </article>
+
+           <article class="swiper-slide">
+            <p>VetCare este un paradis pentru animale. Specialiștii înțeleg nevoile unice ale fiecărui animal și oferă îngrijire personalizată. Pisica mea adoră fiecare vizită!</p>
+            <div class="petowner">
+                <div class="avatar">
+                    <img src="assets/petowner4.jpg" alt="Pet Owner 4">
+                </div>
+                <div class="patient__info">
+                    <h5>Maria Georgescu</h5>
+                </div>
+            </div>
+           </article>
+           
+           <article class="swiper-slide">
+            <p>În momentul în care animalul meu a avut nevoie de ajutor urgent, echipa VetCare a intervenit prompt și cu profesionalism. Vă mulțumesc!</p>
+            <div class="petowner">
+                <div class="avatar">
+                    <img src="assets/petowner6.jpg" alt="Pet Owner 6">
+                </div>
+                <div class="patient__info">
+                    <h5>Luca Stan</h5>
+                </div>
+            </div>
+           </article>
+
+           <article class="swiper-slide">
+            <p>Am primit sfaturi de specialitate despre nutriție de la specialiștii de la VetCare. Sănătatea lui s-a îmbunătățit, iar acum este un membru energic și fericit al familiei.</p>
+            <div class="petowner">
+                <div class="avatar">
+                    <img src="assets/petowner8.jpg" alt="Pet Owner 8">
+                </div>
+                <div class="patient__info">
+                    <h5>Andrei Popescu</h5>
+                </div>
+            </div>
+           </article>
+    
+        </div>
+        
+        <div class="swiper-pagination"></div>
+       
+    </section>
+
+<footer>
+<div class="container">
+
+  <article>
+  <p>Descoperă îngrijirea plină de compasiune pentru animalele tale la VetCare. Echipa noastră dedicată se angajează să ofere servicii veterinare excepționale și să asigure bunăstarea prietenilor tăi blănoși.</p>
+<div>
+  <i class='bx bx-phone'></i>
+  <small>0784295112</small>
+</div>
+<div>
+  <i class='bx bx-mail-send' ></i>
+  <small>vetcare@office.com</small>
+</div>
+
+</article>
+
+<article>
+  <h3>Support</h3>
+  <a href="#">Politica de Confidențialitate</a>
+  <a href="#">Politica de Cookie-uri</a>
+  <a href="#">Politica de Achiziție</a>
+  <a href="#">Termeni și Condiții</a>
+  <a href="#">Cariere</a>
+</article>
+
+<article>
+  <h3>Permalinks</h3>
+  <a href="./index.html">Acasă</a>
+  <a href="specialists.html">Specialiști</a>
+  <a href="appointment.html" class="btn">Fă o programare</a>
+</article>
+
+<article>
+  <h3>Contactează-ne</h3>
+  <p>Press</p>
+  <p>FAQs</p>
+<div class="footer__socials">
+  <a href="#"><i class="bx bxl-linkedin"></i></a>
+  <a href="#"><i class="bx bxl-twitter"></i></a>
+  <a href="#"><i class="bx bxl-facebook"></i></a>
+  <a href="#"><i class="bx bxl-instagram"></i></a>
+</div>
+</article>
+
+</div>
+
+<div class="copyright">
+  <small> &copy; Designed and developed by Suciu Razvan</small>
+</div>
+</footer>
+
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+    <script src="./main.js" defer></script>
+    
+  </body>
+</html>
